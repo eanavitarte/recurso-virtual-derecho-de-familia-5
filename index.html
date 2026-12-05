@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fase 5 – Decisión Judicial: Análisis de Caso | Derecho de Familia y Sucesiones</title>
+  <style>
+    :root {
+      --navy: #0f2540;
+      --navy-mid: #1a3a5f;
+      --navy-light: #2a5282;
+      --gold: #c59b27;
+      --gold-soft: #f7f1dd;
+      --bg: #eef2f6;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #1e293b;
+      --muted: #526277;
+      --border: #d8e1ec;
+      --success: #146c43;
+      --success-bg: #e7f5ee;
+      --danger: #9f1239;
+      --danger-bg: #ffeef2;
+      --info: #1d4ed8;
+      --info-bg: #eff6ff;
+      --shadow: 0 18px 45px rgba(15, 37, 64, 0.12);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background: radial-gradient(circle at top left, #dce6f2 0%, #eef2f6 45%, #e4ebf3 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.55;
+    }
+
+    /* Top Bar */
+    .topbar {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      border-bottom: 3px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 0.3rem 0.6rem;
+      border-radius: 6px;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      font-size: 0.9rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 0.76rem;
+      color: #cbd5e1;
+      display: block;
+      font-weight: 400;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-shrink: 0;
+    }
+
+    .pill-counter {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      padding: 0.32rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.22);
+      transform: translateY(-1px);
+    }
+
+    /* Progress bar */
+    .progress-track {
+      width: 100%;
+      height: 5px;
+      background: #cfd9e6;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold), #e0b843);
+      width: 12.5%;
+      transition: width 0.35s ease;
+    }
+
+    /* Nav strip */
+    .slide-nav {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 0.5rem 1rem;
+      display: flex;
+      gap: 0.45rem;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+
+    .nav-chip {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--muted);
+      padding: 0.38rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .nav-chip:hover {
+      border-color: var(--navy-light);
+      color: var(--navy);
+    }
+
+    .nav-chip.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(15, 37, 64, 0.2);
+    }
+
+    /* Main stage */
+    .stage {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 1.5rem 1rem 5.5rem;
+    }
+
+    .deck {
+      width: 100%;
+      max-width: 1080px;
+    }
+
+    .slide {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      animation: fadeSlide 0.32s ease;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .slide-header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+      color: #ffffff;
+      padding: 1.45rem 2rem;
+      border-bottom: 3px solid var(--gold);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .slide-kicker {
+      color: #f3d478;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.25rem;
+    }
+
+    .slide-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.3rem, 2.3vw, 1.75rem);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .role-tag {
+      background: rgba(197, 155, 39, 0.18);
+      border: 1px solid rgba(243, 212, 120, 0.55);
+      color: #fdeaa8;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .slide-body {
+      padding: 1.75rem 2rem 2rem;
+    }
+
+    /* Cover Slide */
+    .cover-hero {
+      background: linear-gradient(145deg, #0b1c31 0%, #153152 60%, #1f4470 100%);
+      color: #ffffff;
+      padding: 2.75rem 2.25rem;
+      position: relative;
+    }
+
+    .cover-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .cover-inst {
+      font-size: 0.84rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #f3d478;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .cover-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      line-height: 1.2;
+      margin-bottom: 0.9rem;
+    }
+
+    .cover-desc {
+      color: #dbe6f3;
+      font-size: 0.98rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .cover-meta-card {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      padding: 1.25rem 1.35rem;
+      backdrop-filter: blur(6px);
+    }
+
+    .cover-meta-card h3 {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #f3d478;
+      margin-bottom: 0.85rem;
+    }
+
+    .meta-row {
+      margin-bottom: 0.6rem;
+      font-size: 0.89rem;
+    }
+
+    .meta-row strong {
+      color: #ffffff;
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      opacity: 0.8;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--navy);
+      border: none;
+      padding: 0.75rem 1.35rem;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    /* Reusable Components */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem 1.2rem;
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      color: var(--navy);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .card p, .card li {
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .card ul {
+      padding-left: 1.15rem;
+    }
+
+    .card li + li {
+      margin-top: 0.35rem;
+    }
+
+    .callout {
+      border-left: 4px solid var(--gold);
+      background: var(--gold-soft);
+      padding: 0.95rem 1.15rem;
+      border-radius: 0 10px 10px 0;
+      margin-bottom: 1.25rem;
+      font-size: 0.94rem;
+    }
+
+    .callout.success {
+      border-left-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .callout.danger {
+      border-left-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .callout.info {
+      border-left-color: var(--info);
+      background: var(--info-bg);
+    }
+
+    /* Interactive Timeline */
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin: 1rem 0 1.25rem;
+    }
+
+    .t-step {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--navy-light);
+      border-radius: 10px;
+      padding: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: left;
+    }
+
+    .t-step:hover, .t-step.active {
+      border-top-color: var(--gold);
+      box-shadow: 0 8px 20px rgba(15, 37, 64, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .t-year {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--navy-light);
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+
+    .t-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .detail-box {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+      font-size: 0.93rem;
+    }
+
+    /* Interactive Tabs */
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .tab-btn {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--navy);
+      padding: 0.5rem 0.95rem;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #ffffff;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+      animation: fadeSlide 0.25s ease;
+    }
+
+    /* Accordion / Interactive Argument Cards */
+    .acc-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 0.75rem;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .acc-trigger {
+      width: 100%;
+      background: var(--surface-alt);
+      border: none;
+      padding: 0.9rem 1.15rem;
+      text-align: left;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .acc-trigger:hover {
+      background: #edf2f7;
+    }
+
+    .acc-badge {
+      font-size: 0.75rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .badge-fail {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .badge-ok {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .badge-info {
+      background: var(--info-bg);
+      color: var(--info);
+    }
+
+    .acc-content {
+      display: none;
+      padding: 0.95rem 1.15rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.92rem;
+      background: #ffffff;
+    }
+
+    .acc-item.open .acc-content {
+      display: block;
+    }
+
+    /* Buttons for Modals */
+    .btn-detail {
+      margin-top: 0.65rem;
+      background: #ffffff;
+      border: 1px solid var(--navy-light);
+      color: var(--navy);
+      padding: 0.42rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-detail:hover {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-top: 0.75rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.89rem;
+    }
+
+    th {
+      background: var(--navy);
+      color: #ffffff;
+      text-align: left;
+      padding: 0.72rem 0.9rem;
+      font-weight: 700;
+    }
+
+    td {
+      padding: 0.7rem 0.9rem;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) td {
+      background: var(--surface-alt);
+    }
+
+    /* Judicial Ruling Resolutivos */
+    .ruling-box {
+      border: 2px solid var(--navy);
+      border-radius: 14px;
+      padding: 1.25rem;
+      background: #fcfdff;
+    }
+
+    .ruling-header {
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .ruling-header h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--navy);
+      font-size: 1.15rem;
+    }
+
+    .ordinal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    .ordinal-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--navy);
+      border-radius: 10px;
+      padding: 0.95rem 1rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .ordinal-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(15, 37, 64, 0.08);
+      border-left-color: var(--gold);
+    }
+
+    .ordinal-card h4 {
+      color: var(--navy);
+      font-size: 0.95rem;
+      margin-bottom: 0.35rem;
+    }
+
+    /* References list */
+    .ref-item {
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-alt);
+      margin-bottom: 0.6rem;
+      font-size: 0.89rem;
+    }
+
+    .ref-item a {
+      color: var(--navy-light);
+      word-break: break-word;
+    }
+
+    /* Bottom Footer Controls */
+    .footer-controls {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      padding: 0.7rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      z-index: 40;
+    }
+
+    .btn-nav {
+      background: var(--navy);
+      color: #ffffff;
+      border: none;
+      padding: 0.55rem 1.1rem;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-nav:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    .btn-nav:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+
+    .dots {
+      display: flex;
+      gap: 0.4rem;
+      align-items: center;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #cbd5e1;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .dot.active {
+      width: 24px;
+      border-radius: 999px;
+      background: var(--navy);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 22, 38, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      max-width: 660px;
+      width: 100%;
+      border-radius: 16px;
+      border-top: 5px solid var(--gold);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+      animation: fadeSlide 0.2s ease;
+    }
+
+    .modal-head {
+      padding: 1rem 1.35rem;
+      background: var(--navy);
+      color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .modal-close {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 0.25rem 0.6rem;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .modal-content {
+      padding: 1.35rem;
+      font-size: 0.94rem;
+      max-height: 70vh;
+      overflow-y: auto;
+    }
+
+    @media (max-width: 840px) {
+      .cover-grid, .grid-2, .grid-3, .timeline, .ordinal-grid {
+        grid-template-columns: 1fr;
+      }
+      .slide-header, .slide-body {
+        padding: 1.25rem;
+      }
+      .cover-hero {
+        padding: 1.75rem 1.25rem;
+      }
+      .brand-sub {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">UNAD · ECJP</span>
+      <div class="brand-text">
+        Derecho de Familia y Sucesiones (252517823)
+        <span class="brand-sub">Fase 5 – Presentación virtual de análisis de caso | Tercer rol: Juez</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="pill-counter" id="slideCounter">1 / 8</span>
+      <button class="btn-ghost" onclick="openModal('modalInstrucciones')">Cómo navegar</button>
+    </div>
+  </header>
+
+  <div class="progress-track">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <nav class="slide-nav" id="slideNav" aria-label="Navegación de secciones">
+    <button class="nav-chip active" data-slide="0">1. Portada</button>
+    <button class="nav-chip" data-slide="1">2. Hechos y Problema</button>
+    <button class="nav-chip" data-slide="2">3. Posturas en Conflicto</button>
+    <button class="nav-chip" data-slide="3">4. Diversidad Familiar</button>
+    <button class="nav-chip" data-slide="4">5. Interés Superior y Violencia</button>
+    <button class="nav-chip" data-slide="5">6. Sociedad Patrimonial vs. Conyugal</button>
+    <button class="nav-chip" data-slide="6">7. Decisión del Juez</button>
+    <button class="nav-chip" data-slide="7">8. Referencias APA</button>
+  </nav>
+
+  <main class="stage">
+    <div class="deck">
+
+      <!-- SLIDE 1: PORTADA -->
+      <section class="slide active" data-index="0">
+        <div class="cover-hero">
+          <div class="cover-grid">
+            <div>
+              <div class="cover-inst">Universidad Nacional Abierta y a Distancia · Escuela de Ciencias Jurídicas y Políticas</div>
+              <h1 class="cover-title">Decisión Judicial en Conflicto de Custodia, Diversidad Familiar y Liquidación Patrimonial</h1>
+              <p class="cover-desc">
+                Recurso virtual interactivo de análisis práctico-jurídico correspondiente a la <strong>Fase 5</strong> del curso
+                <em>Derecho de familia y sucesiones</em>. Exposición motivada desde la función jurisdiccional sobre el caso de
+                Olga, Andrés y sus hijas menores Teresa y Carolina.
+              </p>
+              <button class="btn-primary" onclick="goToSlide(1)">
+                Iniciar exposición judicial →
+              </button>
+            </div>
+            <aside class="cover-meta-card">
+              <h3>Ficha Académica y Procesal</h3>
+              <div class="meta-row"><strong>Rol asumido (Paso 2)</strong>Tercer rol – Juez de Familia</div>
+              <div class="meta-row"><strong>Estudiante</strong>Kaelan Augusto Valerio Anavitarte Villabona</div>
+              <div class="meta-row"><strong>Directora del curso</strong>Jennifer Stella Marín Ordóñez</div>
+              <div class="meta-row"><strong>Grupo · Código</strong>252517823A_2204 · Cód. 252517823</div>
+              <div class="meta-row"><strong>Resultado de aprendizaje (RAC5)</strong>Aplicación de reglas civiles y constitucionales sobre familia, custodia, sociedad conyugal y patrimonial.</div>
+            </aside>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="grid-3">
+            <div class="card">
+              <h3>⚖️ Eje 1: Diversidad Familiar</h3>
+              <p>Aplicación del art. 42 C.P., Sentencia C-577 de 2011, C-1035 de 2008 y el estándar vinculante del <em>Caso Atala Riffo y niñas vs. Chile</em>.</p>
+            </div>
+            <div class="card">
+              <h3>👧 Eje 2: Interés Superior</h3>
+              <p>Valoración probatoria objetiva frente al art. 44 C.P., Ley 1098 de 2006 y antecedentes de alcoholismo y violencia psicológica.</p>
+            </div>
+            <div class="card">
+              <h3>🏛️ Eje 3: Régimen Patrimonial</h3>
+              <p>Contraste entre sociedad patrimonial de hecho (Ley 54 de 1990) y sociedad conyugal (C.C.), subrogación, ganados y pasivo social.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: HECHOS Y PROBLEMA JURÍDICO -->
+      <section class="slide" data-index="1">
+        <div class="slide-header">
+          <div>
+            <div class="slide-kicker">Antecedentes fácticos del expediente</div>
+            <h2 class="slide-title">Síntesis Cronológica y Problema Jurídico</h2>
+          </div>
+          <span class="role-tag">Tercer rol – Juez</span>
+        </div>
+        <div class="slide-body">
+          <p style="margin-bottom: 0.75rem;">Haz clic en cada hito de la línea de tiempo para inspeccionar los hechos relevantes probados en el caso:</p>
+          <div class="timeline" id="timeline">
+            <button class="t-step active" data-t="0">
+              <div class="t-year">2005 – 2010</div>
+              <div class="t-label">Bienes previos e inicio UMH</div>
+            </button>
+            <button class="t-step" data-t="1">
+              <div class="t-year">2014 – Convivencia</div>
+              <div class="t-label">Hijas, ganado y vivienda</div>
+            </button>
+            <button class="t-step" data-t="2">
+              <div class="t-year">Mayo de 2025</div>
+              <div class="t-label">Ruptura por violencia y custodia</div>
+            </button>
+            <button class="t-step" data-t="3">
+              <div class="t-year">Post-separación</div>
+              <div class="t-label">Demanda de custodia de Andrés</div>
+            </button>
+          </div>
+          <div class="detail-box" id="timelineDetail">
+            <strong>Antes e inicio de la unión (15 años de convivencia):</strong> Andrés adquirió en 2005 un apartamento avaluado en <strong>$80.000.000</strong>. Olga tenía antes de la unión un apartamento de <strong>$60.000.000</strong>, que luego vendió por el mismo precio para adquirir otro de <strong>$50.000.000</strong> consignando expresamente en escritura el ánimo de <em>subrogar</em>.
+          </div>
+
+          <div class="callout info" style="margin-top: 1.25rem; margin-bottom: 0;">
+            <strong>Problema jurídico que debe resolver el Juez:</strong><br />
+            ¿Procede judicialmente revocar la custodia de las menores <strong>Teresa (10 años)</strong> y <strong>Carolina (8 años)</strong> otorgada por acuerdo a su madre Olga y trasladarla a Andrés, cuando la pretensión paterna se apoya en la orientación sexual y nueva convivencia de la madre sin pruebas de riesgo real, mientras obran antecedentes de alcoholismo y maltrato psicológico cometidos por el demandante dentro de una unión marital de hecho disuelta y en liquidación?
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: POSTURAS EN CONFLICTO -->
+      <section class="slide" data-index="2">
+        <div class="slide-header">
+          <div>
+            <div class="slide-kicker">Valoración imparcial y control de alegatos</div>
+            <h2 class="slide-title">Análisis Contradictorio de las Pretensiones</h2>
+          </div>
+          <span class="role-tag">Tercer rol – Juez</span>
+        </div>
+        <div class="slide-body">
+          <div class="callout">
+            Haz clic sobre cada argumento expuesto en el proceso para visualizar el <strong>control jurídico y probatorio</strong> que realiza el despacho judicial.
+          </div>
+
+          <div class="acc-item open">
+            <button class="acc-trigger" onclick="toggleAcc(this)">
+              <span>1. Alegato de Andrés: "La convivencia lésbica y nueva vida sexual de Olga desnaturalizan la familia"</span>
+              <span class="acc-badge badge-fail">Improcedente · Discriminatorio</span>
+            </button>
+            <div class="acc-content">
+              <strong>Criterio del Juez:</strong> Se rechaza de plano. Bajo los artículos 13 y 42 de la Constitución Política, la Sentencia <strong>C-577 de 2011</strong> y el estándar del <em>Caso Atala Riffo y niñas vs. Chile</em>, la orientación sexual es una categoría sospechosa protegida y no existe un modelo único heterosexual de familia. El juzgador tiene prohibido fundamentar la custodia en prejuicios morales o estereotipos.
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-trigger" onclick="toggleAcc(this)">
+              <span>2. Alegato de Andrés: "Las niñas no reciben educación adecuada y están en peligro inminente"</span>
+              <span class="acc-badge badge-fail">Sin sustento probatorio</span>
+            </button>
+            <div class="acc-content">
+              <strong>Criterio del Juez:</strong> Todo cambio de custodia exige demostrar hechos objetivos, concretos y verificables de negligencia o vulneración (art. 44 C.P., Ley 1098 de 2006 y Sentencia T-276 de 2012). En el expediente no obra informe escolar, dictamen psicosocial ni evidencia de descuido por parte de Olga; la afirmación parte de una conjetura ligada a la relación afectiva de la madre.
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-trigger" onclick="toggleAcc(this)">
+              <span>3. Hechos frente a Olga: Acuerdo de custodia de mayo de 2025, estabilidad y autonomía</span>
+              <span class="acc-badge badge-ok">Acreditado a favor</span>
+            </button>
+            <div class="acc-content">
+              <strong>Criterio del Juez:</strong> Tras la separación, las partes acordaron que Olga conservara la custodia de Teresa (10) y Carolina (8). Además, Olga ejerce su derecho al libre desarrollo de la personalidad e intimidad (arts. 15 y 16 C.P.) y cuenta con respaldo habitacional y patrimonial (inmueble propio subrogado y derechos en la vivienda social).
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-trigger" onclick="toggleAcc(this)">
+              <span>4. Situación de Andrés: Antecedentes narrados de alcoholismo y maltrato psíquico/psicológico</span>
+              <span class="acc-badge badge-info">Objeto de verificación probatoria</span>
+            </button>
+            <div class="acc-content">
+              <strong>Criterio del Juez:</strong> A diferencia de la orientación sexual de Olga (jurídicamente irrelevante), los problemas de alcohol y el maltrato psicológico atribuidos a Andrés como causa de la separación en mayo de 2025 sí son relevantes para evaluar su idoneidad parental (art. 42 inc. 6.º C.P. y Ley 1098 de 2006). No obstante, en rigor procesal, el Juez debe <strong>distinguir entre el relato fáctico y lo acreditado en el expediente</strong>, decretando pruebas de oficio (arts. 169–170 C.G.P.) para verificar el riesgo actual antes de definir restricciones definitivas sobre las visitas.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: DIVERSIDAD FAMILIAR Y BLOQUE DE CONSTITUCIONALIDAD -->
+      <section class="slide" data-index="3">
+        <div class="slide-header">
+          <div>
+            <div class="slide-kicker">Fundamentos constitucionales y convencionales</div>
+            <h2 class="slide-title">Diversidad de Modelos Familiares y No Discriminación</h2>
+          </div>
+          <span class="role-tag">Tercer rol – Juez</span>
+        </div>
+        <div class="slide-body">
+          <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab(this, 'fam-const')">Marco Constitucional</button>
+            <button class="tab-btn" onclick="switchTab(this, 'fam-cidh')">Caso Atala Riffo (CIDH)</button>
+            <button class="tab-btn" onclick="switchTab(this, 'fam-juris')">Jurisprudencia y Doctrina</button>
+          </div>
+
+          <div id="fam-const" class="tab-panel active">
+            <div class="grid-2">
+              <div class="card">
+                <h3>📜 Artículo 42 C.P. – Pluralismo Familiar</h3>
+                <p>La familia se constituye por vínculos naturales o jurídicos, por la decisión libre o por la voluntad responsable de conformarla. La Corte Constitucional superó la lectura restrictiva tradicional, reconociendo la legitimidad de la <strong>unión marital de hecho</strong>, la <strong>familia monoparental</strong>, la <strong>ensamblada</strong> y las <strong>familias conformadas por parejas del mismo sexo</strong>.</p>
+                <button class="btn-detail" onclick="openModal('modalC1035')">Ver alcance de Sentencia C-1035 de 2008 →</button>
+              </div>
+              <div class="card">
+                <h3>🛡️ Artículos 13, 15 y 16 C.P.</h3>
+                <ul>
+                  <li><strong>Igualdad y no discriminación (art. 13):</strong> La orientación sexual es un criterio sospechoso; prohíbe restringir derechos parentales por prejuicios.</li>
+                  <li><strong>Intimidad familiar (art. 15):</strong> Protege el hogar de Olga frente a injerencias moralistas carentes de riesgo real.</li>
+                  <li><strong>Libre desarrollo de la personalidad (art. 16):</strong> Reconoce la autonomía afectiva de Olga tras su separación.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div id="fam-cidh" class="tab-panel">
+            <div class="callout info">
+              <strong>Precedente interamericano vinculante (Bloque de Constitucionalidad – art. 93 C.P.):</strong> <em>Caso Atala Riffo y niñas vs. Chile</em> (Caso 12.502 · Sentencia Corte IDH del 24 de febrero de 2012, Serie C No. 239).
+            </div>
+            <div class="grid-2">
+              <div class="card">
+                <h3>⚖️ Regla central fijada</h3>
+                <p>La Corte IDH condenó la decisión judicial que retiró la custodia a una madre por convivir con su pareja del mismo sexo. Estableció que la orientación sexual está protegida por los arts. 1.1 y 24 de la Convención Americana y <strong>nunca puede ser causal ni indicio de ineptitud materna</strong>.</p>
+              </div>
+              <div class="card">
+                <h3>🔍 Estándar de prueba exigido al Juez</h3>
+                <p>El juez no puede invocar un "peligro abstracto", confusión de roles ni eventual rechazo social para justificar un cambio de custodia. Debe exigir <strong>prueba específica de un daño real, concreto y verificable</strong> sobre el desarrollo integral de las menores.</p>
+              </div>
+            </div>
+          </div>
+
+          <div id="fam-juris" class="tab-panel">
+            <div class="grid-2">
+              <div class="card">
+                <h3>🏛️ Línea Jurisprudencial Colombiana</h3>
+                <ul>
+                  <li><strong>Sentencia C-577 de 2011:</strong> Reconoció expresamente que las parejas del mismo sexo conforman familia protegida por el art. 42 C.P. (analizada por <em>Blanco-Rodríguez &amp; Rodríguez Jaime, 2015</em>).</li>
+                  <li><strong>Sentencia C-683 de 2015:</strong> Hito constitucional según el cual la idoneidad parental se mide por condiciones objetivas físicas, mentales, morales y sociales en función del interés superior del menor, jamás por la orientación sexual de la pareja.</li>
+                  <li><strong>Sentencias T-276 de 2012, SU-617 de 2014, C-071 de 2015 y SU-214 de 2016:</strong> Reafirman la proscripción de presunciones de riesgo y la igualdad plena de las familias diversas.</li>
+                </ul>
+                <button class="btn-detail" onclick="openModal('modalC683')">Ver subregla de Sentencia C-683 de 2015 →</button>
+              </div>
+              <div class="card">
+                <h3>📚 Aporte Doctrinal del Curso</h3>
+                <p><strong>Marín Ordóñez (2018)</strong> destaca el fortalecimiento jurídico de las uniones estables de pareja desde la evolución social y constitucional, superando discriminaciones históricas y protegiendo la estabilidad afectiva y solidaria.</p>
+                <p style="margin-top: 0.5rem;"><strong>Lacruz Berdejo (2010, Tomo IV)</strong> fundamenta el derecho de familia moderno en la protección material de los hijos y el equilibrio entre autonomía y responsabilidad parental.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: INTERÉS SUPERIOR Y VIOLENCIA INTRAFAMILIAR -->
+      <section class="slide" data-index="4">
+        <div class="slide-header">
+          <div>
+            <div class="slide-kicker">Criterio rector de decisión judicial</div>
+            <h2 class="slide-title">Interés Superior de las Niñas, Custodia y Violencia</h2>
+          </div>
+          <span class="role-tag">Tercer rol – Juez</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2">
+            <div class="card">
+              <h3>👧 Prevalencia e Interés Superior (Art. 44 C.P.)</h3>
+              <ul>
+                <li><strong>Ley 1098 de 2006 (arts. 8, 9 y 23):</strong> El interés superior obliga a garantizar el desarrollo armónico e integral de Teresa (10) y Carolina (8), imponiendo la obligación de cuidado personal libre de toda violencia.</li>
+                <li><strong>Derecho a ser escuchadas (art. 26 Ley 1098/06 y art. 12 CDN):</strong> Por su edad (10 y 8 años), la opinión de las niñas debe ser escuchada y valorada mediante equipo psicosocial antes de alterar su entorno estable.</li>
+              </ul>
+              <button class="btn-detail" onclick="openModal('modalLacruz')">Distinción dogmática: Patria Potestad vs. Custodia →</button>
+            </div>
+
+            <div class="card">
+              <h3>🚨 Hechos Narrados vs. Prueba en el Proceso</h3>
+              <div class="callout danger" style="margin-bottom: 0.75rem;">
+                <strong>Antecedentes reportados frente a Andrés:</strong> El caso refiere problemas de <strong>alcoholismo</strong> y episodios de <strong>maltrato psíquico y psicológico</strong> hacia Olga y las niñas que motivaron la separación en mayo de 2025.
+              </div>
+              <p><strong>Deber probatorio del Juez (arts. 42 inc. 6.º C.P., 169–170 C.G.P.):</strong> Mientras no procede trasladar la custodia a Andrés (quien no probó desatención alguna de Olga), la determinación definitiva sobre su idoneidad actual y la eventual <strong>supervisión de visitas</strong> exige decretar pruebas técnicas en el proceso (dictamen psicosocial del ICBF/Defensoría y verificación de rehabilitación/no repetición bajo las Leyes 294 de 1996, 575 de 2000 y 1257 de 2008).</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: SOCIEDAD PATRIMONIAL DE HECHO VS SOCIEDAD CONYUGAL -->
+      <section class="slide" data-index="5">
+        <div class="slide-header">
+          <div>
+            <div class="slide-kicker">Análisis económico-jurídico integral (RAC5)</div>
+            <h2 class="slide-title">Sociedad Patrimonial de Hecho vs. Sociedad Conyugal</h2>
+          </div>
+          <span class="role-tag">Tercer rol – Juez</span>
+        </div>
+        <div class="slide-body">
+          <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab(this, 'pat-comp')">1. Comparativo de Regímenes</button>
+            <button class="tab-btn" onclick="switchTab(this, 'pat-bienes')">2. Calificación de Bienes del Caso</button>
+            <button class="tab-btn" onclick="switchTab(this, 'pat-juez')">3. Incidencia en el Fallo</button>
+          </div>
+
+          <div id="pat-comp" class="tab-panel active">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Criterio Jurídico</th>
+                    <th>Sociedad Patrimonial de Hecho (Caso Olga y Andrés)</th>
+                    <th>Sociedad Conyugal (Régimen Matrimonial)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Normativa rectora</strong></td>
+                    <td>Ley 54 de 1990 (mod. Ley 979 de 2005), con remisión supletiva al Código Civil (art. 7).</td>
+                    <td>Código Civil (Ley 84 de 1873), arts. 180, 1774 y 1781 ss.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Origen y requisito temporal</strong></td>
+                    <td>Nace de una <strong>unión marital de hecho</strong> por lapso no inferior a <strong>2 años</strong> (art. 2 Ley 54/90; aquí llevan 15 años).</td>
+                    <td>Nace por ministerio de la ley al celebrar matrimonio sin capitulaciones.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Bienes previos, gratuitos y su mayor valor</strong></td>
+                    <td><strong>Excluidos</strong> del haber social (no hay haber relativo; art. 3 par. Ley 54/90), pero sus <strong>réditos, rentas, frutos o mayor valor real</strong> producido en la unión sí ingresan al haber social, excluyendo la mera corrección monetaria por inflación (<strong>Sentencia C-278 de 2014</strong>).</td>
+                    <td>Inmuebles previos/gratuitos y su valorización pasiva son propios (arts. 1782–1783 C.C.); muebles y dineros previos/gratuitos ingresan al <em>haber relativo</em> con cargo a recompensa (art. 1781 nums. 3 y 4 C.C.).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Subrogación real y saldos</strong></td>
+                    <td>Opera por remisión a los <strong>arts. 1789 y 1790 C.C.</strong> (art. 7 Ley 54/90) si consta ánimo de subrogar y el saldo no excede la mitad del precio del nuevo inmueble.</td>
+                    <td>Regulada directamente en los arts. 1789 y 1790 del Código Civil (con recompensa a favor o en contra por diferencias de precio).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="pat-bienes" class="tab-panel">
+            <div style="display: flex; gap: 0.45rem; flex-wrap: wrap; align-items: center; margin-bottom: 0.75rem;">
+              <span style="font-size: 0.85rem; font-weight: 700; color: var(--navy);">Filtrar masa patrimonial:</span>
+              <button class="tab-btn active" onclick="filterAssets('all', this)">Todos</button>
+              <button class="tab-btn" onclick="filterAssets('propio-andres', this)">Propio Andrés</button>
+              <button class="tab-btn" onclick="filterAssets('propio-olga', this)">Propio Olga</button>
+              <button class="tab-btn" onclick="filterAssets('social', this)">Haber Social</button>
+            </div>
+            <div class="table-wrap">
+              <table id="assetsTable">
+                <thead>
+                  <tr>
+                    <th>Bien / Pasivo del Caso</th>
+                    <th>Valor Reportado</th>
+                    <th>Calificación Jurídica</th>
+                    <th>Fundamento Normativo</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr data-cat="propio-andres">
+                    <td><strong>Apartamento de Andrés</strong> (adquirido en 2005, antes de la unión)</td>
+                    <td>$80.000.000</td>
+                    <td><span class="acc-badge badge-info">Bien propio de Andrés</span></td>
+                    <td>Art. 3, parágrafo, Ley 54 de 1990 (adquirido antes de iniciar la UMH; eventual mayor valor real vs. indexación se evalúa según prueba).</td>
+                  </tr>
+                  <tr data-cat="propio-olga">
+                    <td><strong>Apartamento de Olga</strong> (previo de $60M vendido y reemplazado por uno de $50M con escritura de subrogación)</td>
+                    <td>$50.000.000 <small>(+ excedente de $10.000.000)</small></td>
+                    <td><span class="acc-badge badge-ok">Bien propio subrogado de Olga</span></td>
+                    <td><strong>Arts. 1789 y 1790 C.C.</strong> (válida porque el saldo de $10M no excede la mitad del nuevo bien, $25M; si los $10M entraron al haber común, generan recompensa a favor de Olga, o siguen propios según art. 3 par. Ley 54/90).</td>
+                  </tr>
+                  <tr data-cat="propio-olga social">
+                    <td><strong>Cabezas de ganado de Olga</strong> (recibidas en 2014 por $15M; avalúo 2025: $30M)</td>
+                    <td>$15.000.000 base / +$15.000.000 incremento</td>
+                    <td><span class="acc-badge badge-info">Base propia · Mayor valor real social</span></td>
+                    <td>Art. 3 par. Ley 54/90 y <strong>Sentencia C-278 de 2014</strong>: recibidas a título gratuito, la base ($15M indexados por inflación) es propia de Olga; el <strong>mayor valor real</strong> comercial o por cría/frutos durante la unión ingresa al haber social.</td>
+                  </tr>
+                  <tr data-cat="social">
+                    <td><strong>Vivienda adquirida en la unión</strong> ($200M) y <strong>deuda vigente</strong> ($50M)</td>
+                    <td>Activo: $200.000.000<br />Pasivo: -$50.000.000<br /><strong>Neto: $150.000.000</strong></td>
+                    <td><span class="acc-badge badge-ok">Haber social partible (50% / 50%)</span></td>
+                    <td>Art. 3 inc. 1 Ley 54 de 1990 y art. 1796 C.C. ($75.000.000 netos por compañero sobre la vivienda, más el 50% del mayor valor real neto del ganado que se liquide).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <button class="btn-detail" onclick="openModal('modalPatrimonio')">Ver detalle técnico de liquidación (subrogación y ganado) →</button>
+          </div>
+
+          <div id="pat-juez" class="tab-panel">
+            <div class="callout success">
+              <strong>Separación de causas y protección material de las menores:</strong> La unión marital de hecho ya quedó disuelta y se encuentra en proceso de liquidación (separado del proceso de custodia). Sin embargo, el análisis patrimonial aporta al Juez de Familia una conclusión decisiva: <strong>Olga cuenta con estabilidad habitacional y económica autónoma</strong> (apartamento propio subrogado + 50% de gananciales de la vivienda social + ganado), lo que desvirtúa cualquier alegato de incapacidad material y garantiza un entorno digno para Teresa y Carolina.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: DECISIÓN JUDICIAL MOTIVADA -->
+      <section class="slide" data-index="6">
+        <div class="slide-header">
+          <div>
+            <div class="slide-kicker">Sentencia motivada en calidad de Juez</div>
+            <h2 class="slide-title">Parte Resolutiva y Órdenes de Protección</h2>
+          </div>
+          <span class="role-tag">Tercer rol – Juez</span>
+        </div>
+        <div class="slide-body">
+          <div class="ruling-box">
+            <div class="ruling-header">
+              <h3>JUZGADO DE FAMILIA – FALLO DE CUSTODIA Y CUIDADO PERSONAL</h3>
+              <p style="font-size: 0.86rem; color: var(--muted);">En mérito de lo expuesto, administrando justicia en nombre de la República y por autoridad de la Constitución y la ley, <strong>RESUELVE</strong> (haz clic en cada ordinal para ver su motivación):</p>
+            </div>
+
+            <div class="ordinal-grid">
+              <div class="ordinal-card" onclick="openModal('modalOrd1')">
+                <h4>PRIMERO · Negar el traslado de custodia</h4>
+                <p style="font-size: 0.88rem;">Desestimar las pretensiones de Andrés por ausencia de riesgo probado e inadmisibilidad de argumentos discriminatorios por orientación sexual.</p>
+              </div>
+              <div class="ordinal-card" onclick="openModal('modalOrd2')">
+                <h4>SEGUNDO · Ratificar custodia en Olga</h4>
+                <p style="font-size: 0.88rem;">Mantener la custodia y cuidado personal de <strong>Teresa (10)</strong> y <strong>Carolina (8)</strong> en cabeza de su madre Olga, preservando su estabilidad afectiva y escolar.</p>
+              </div>
+              <div class="ordinal-card" onclick="openModal('modalOrd3')">
+                <h4>TERCERO · Pruebas de oficio y régimen de visitas</h4>
+                <p style="font-size: 0.88rem;">Mantener la patria potestad compartida y decretar valoración psicosocial y escucha de las niñas (art. 26 Ley 1098/06) para definir con sustento probatorio si las visitas de Andrés requieren supervisión o condiciones terapéuticas.</p>
+              </div>
+              <div class="ordinal-card" onclick="openModal('modalOrd4')">
+                <h4>CUARTO · Trámite liquidatorio separado</h4>
+                <p style="font-size: 0.88rem;">Disponer que la liquidación de la sociedad patrimonial de hecho continúe por su cuerda notarial/judicial conforme a la Ley 54 de 1990, sin afectar el hogar de las niñas.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: REFERENCIAS APA -->
+      <section class="slide" data-index="7">
+        <div class="slide-header">
+          <div>
+            <div class="slide-kicker">Soporte normativo, jurisprudencial y doctrinal (Normas APA)</div>
+            <h2 class="slide-title">Referencias Bibliográficas Utilizadas</h2>
+          </div>
+          <span class="role-tag">Tercer rol – Juez</span>
+        </div>
+        <div class="slide-body">
+          <div class="tabs" id="refFilters">
+            <button class="tab-btn active" onclick="filterRefs('all', this)">Todas</button>
+            <button class="tab-btn" onclick="filterRefs('guia', this)">Fuentes de la Guía (7)</button>
+            <button class="tab-btn" onclick="filterRefs('comp', this)">Normas y Sentencias Complementarias</button>
+          </div>
+
+          <div id="refsList">
+            <div class="ref-item" data-ref="guia">
+              Blanco-Rodríguez, J., &amp; Rodríguez Jaime, J. D. (2015). El vínculo contractual de las parejas homosexuales: efectos jurídicos de la sentencia C-577 de 2011. <em>Justicia Juris</em>, 11(2), 58–70. <a href="http://ojs.uac.edu.co/index.php/justicia-juris/article/view/764" target="_blank" rel="noopener noreferrer">http://ojs.uac.edu.co/index.php/justicia-juris/article/view/764</a>
+            </div>
+            <div class="ref-item" data-ref="guia">
+              Colombia. Congreso de la República. (1873). <em>Ley 84 de 1873. Código Civil</em> (arts. 253, 1781–1783, 1789, 1790 y 1796). <a href="http://bit.ly/3c6xOYT" target="_blank" rel="noopener noreferrer">http://bit.ly/3c6xOYT</a>
+            </div>
+            <div class="ref-item" data-ref="guia">
+              Colombia. Congreso de la República. (1990). <em>Ley 54 de 1990 (modificada por la Ley 979 de 2005), por la cual se definen las uniones maritales de hecho y régimen patrimonial entre compañeros permanentes</em> (arts. 1–3, 7). <a href="https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=30896" target="_blank" rel="noopener noreferrer">https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=30896</a>
+            </div>
+            <div class="ref-item" data-ref="guia">
+              Comisión Interamericana de Derechos Humanos / Corte Interamericana de Derechos Humanos. (2004/2012). <em>Caso Atala Riffo y niñas vs. Chile</em> (Caso 12.502; Sentencia de 24 de febrero de 2012, Serie C No. 239). <a href="https://cdh.defensoria.org.ar/wp-content/uploads/sites/3/2020/06/caso-atala-riffo.pdf" target="_blank" rel="noopener noreferrer">https://cdh.defensoria.org.ar/wp-content/uploads/sites/3/2020/06/caso-atala-riffo.pdf</a>
+            </div>
+            <div class="ref-item" data-ref="guia">
+              Corte Constitucional de Colombia. (2008, 22 de octubre). <em>Sentencia C-1035 de 2008</em> [referenciada en guía como T-1035 de 2008] (Jaime Córdoba Triviño, M. P.). <a href="https://www.corteconstitucional.gov.co/relatoria/2008/c-1035-08.htm" target="_blank" rel="noopener noreferrer">https://www.corteconstitucional.gov.co/relatoria/2008/c-1035-08.htm</a>
+            </div>
+            <div class="ref-item" data-ref="guia">
+              Lacruz Berdejo, J. L. (2010). <em>Elementos de derecho civil. Tomo IV: familia</em> (4.ª ed.). Dykinson. <a href="https://elibro-net.bibliotecavirtual.unad.edu.co/es/lc/unad/titulos/34340" target="_blank" rel="noopener noreferrer">https://elibro-net.bibliotecavirtual.unad.edu.co/es/lc/unad/titulos/34340</a>
+            </div>
+            <div class="ref-item" data-ref="guia">
+              Marín Ordóñez, J. S. (2018). El fortalecimiento de la unión estable en parejas en Colombia y Cataluña. <em>Novum Jus</em>, 12(1), 109–127. <a href="https://doi.org/10.14718/NovumJus.2017.12.1.5" target="_blank" rel="noopener noreferrer">https://doi.org/10.14718/NovumJus.2017.12.1.5</a>
+            </div>
+            <div class="ref-item" data-ref="comp">
+              Asamblea Nacional Constituyente. (1991). <em>Constitución Política de Colombia</em> (arts. 13, 15, 16, 42, 44 y 93).
+            </div>
+            <div class="ref-item" data-ref="comp">
+              Colombia. Congreso de la República. (2006). <em>Ley 1098 de 2006, por la cual se expide el Código de la Infancia y la Adolescencia</em> (arts. 8, 9, 23 y 26). — Complementada con la Ley 1564 de 2012 (<em>Código General del Proceso</em>, arts. 169–170 sobre pruebas de oficio), la Ley 294 de 1996 (mod. Ley 575 de 2000) y la Ley 1257 de 2008.
+            </div>
+            <div class="ref-item" data-ref="comp">
+              Corte Constitucional de Colombia. <em>Sentencia C-577 de 2011</em> (Gabriel Eduardo Mendoza Martelo, M. P.); <em>Sentencia T-276 de 2012</em>; <em>Sentencia C-278 de 2014</em> (Mauricio González Cuervo, M. P.); <em>Sentencia SU-617 de 2014</em> (Luis Guillermo Guerrero Pérez, M. P.); <em>Sentencia C-071 de 2015</em> (Jorge Iván Palacio Palacio, M. P.); <em>Sentencia C-683 de 2015</em> (Jorge Iván Palacio Palacio, M. P.); y <em>Sentencia SU-214 de 2016</em> (Alberto Rojas Ríos, M. P.).
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="footer-controls">
+    <button class="btn-nav" id="prevBtn" onclick="changeSlide(-1)">← Anterior</button>
+    <div class="dots" id="dots"></div>
+    <button class="btn-nav" id="nextBtn" onclick="changeSlide(1)">Siguiente →</button>
+  </footer>
+
+  <!-- MODAL CONTAINER -->
+  <div class="modal-backdrop" id="modalBackdrop" onclick="closeModalOnBackdrop(event)">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <h3 id="modalTitle" style="font-size: 1.02rem;">Detalle</h3>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-content" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const navChips = Array.from(document.querySelectorAll('.nav-chip'));
+    const dotsContainer = document.getElementById('dots');
+    const counter = document.getElementById('slideCounter');
+    const fill = document.getElementById('progressFill');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    let current = 0;
+
+    // Create footer dots
+    slides.forEach((_, idx) => {
+      const d = document.createElement('button');
+      d.className = 'dot' + (idx === 0 ? ' active' : '');
+      d.setAttribute('aria-label', 'Ir a diapositiva ' + (idx + 1));
+      d.addEventListener('click', () => goToSlide(idx));
+      dotsContainer.appendChild(d);
+    });
+
+    const dots = Array.from(dotsContainer.querySelectorAll('.dot'));
+
+    navChips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        goToSlide(Number(chip.dataset.slide));
+      });
+    });
+
+    function goToSlide(index) {
+      if (index < 0 || index >= slides.length) return;
+      slides[current].classList.remove('active');
+      navChips[current].classList.remove('active');
+      dots[current].classList.remove('active');
+
+      current = index;
+      slides[current].classList.add('active');
+      navChips[current].classList.add('active');
+      dots[current].classList.add('active');
+
+      counter.textContent = `${current + 1} / ${slides.length}`;
+      fill.style.width = `${((current + 1) / slides.length) * 100}%`;
+      prevBtn.disabled = current === 0;
+      nextBtn.disabled = current === slides.length - 1;
+      navChips[current].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function changeSlide(delta) {
+      goToSlide(current + delta);
+    }
+
+    // Timeline data (Slide 2)
+    const timelineTexts = [
+      '<strong>Antes e inicio de la unión (15 años de convivencia):</strong> Andrés adquirió en 2005 un apartamento avaluado en <strong>$80.000.000</strong>. Olga tenía antes de la unión un apartamento de <strong>$60.000.000</strong>, que vendió por ese mismo valor y reemplazó por otro de <strong>$50.000.000</strong> consignando expresamente en escritura el ánimo de <em>subrogar</em>.',
+      '<strong>Durante la unión marital de hecho:</strong> Procrearon a sus hijas <strong>Teresa</strong> (hoy de 10 años) y <strong>Carolina</strong> (hoy de 8 años). En 2014 Olga recibió unas cabezas de ganado que costaban <strong>$15.000.000</strong> (avaluadas en <strong>$30.000.000</strong> en 2025). Además, adquirieron una vivienda dentro de la unión por <strong>$200.000.000</strong> con una deuda cuyo saldo actual es de <strong>$50.000.000</strong>.',
+      '<strong>Mayo de 2025 – Separación y acuerdo inicial:</strong> Debido a los problemas de alcohol de Andrés y a reiterados episodios de maltrato psíquico y psicológico contra Olga y las niñas, Olga decidió separarse. Acordaron que ella mantendría la custodia e iniciaron los trámites de disolución y liquidación de la unión.',
+      '<strong>Conflicto actual de custodia:</strong> Durante las visitas de fin de semana, Andrés conoce que Olga convive con su nueva pareja (otra mujer) en el hogar donde viven las niñas, e interpone demanda de custodia alegando "peligro inminente", supuesta desatención educativa e incapacidad moral/familiar de la madre.'
+    ];
+
+    document.querySelectorAll('.t-step').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.t-step').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('timelineDetail').innerHTML = timelineTexts[Number(btn.dataset.t)];
+      });
+    });
+
+    // Accordions
+    function toggleAcc(trigger) {
+      trigger.parentElement.classList.toggle('open');
+    }
+
+    // Tabs
+    function switchTab(btn, panelId) {
+      const container = btn.closest('.slide-body');
+      btn.parentElement.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      container.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
+      document.getElementById(panelId).classList.add('active');
+    }
+
+    // Filter assets table
+    function filterAssets(category, btn) {
+      btn.parentElement.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('#assetsTable tbody tr').forEach((row) => {
+        if (category === 'all' || row.dataset.cat.split(' ').includes(category)) {
+          row.style.display = '';
+        } else {
+          row.style.display = 'none';
+        }
+      });
+    }
+
+    // Filter references
+    function filterRefs(type, btn) {
+      btn.parentElement.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('#refsList .ref-item').forEach((item) => {
+        item.style.display = (type === 'all' || item.dataset.ref === type) ? '' : 'none';
+      });
+    }
+
+    // Modals content
+    const modals = {
+      modalInstrucciones: {
+        title: 'Guía rápida de navegación',
+        body: '<p>Puedes desplazarte por las 8 láminas usando los botones <strong>Anterior / Siguiente</strong>, las <strong>pestañas superiores</strong>, los puntos inferiores o las teclas de flecha <strong>(← / →)</strong> del teclado.</p><p style="margin-top:0.65rem;">Dentro de cada sección encontrarás elementos interactivos: línea de tiempo clicable, tarjetas desplegables, pestañas comparativas, filtros patrimoniales y ventanas emergentes con el detalle normativo y resolutivo.</p>'
+      },
+      modalC1035: {
+        title: 'Alcance de la Sentencia C-1035 de 2008 (M. P. Jaime Córdoba Triviño)',
+        body: '<p>En esta providencia, la Corte Constitucional reiteró que bajo el <strong>artículo 42 de la Constitución</strong>, tanto el matrimonio como la unión marital de hecho son formas igualmente válidas y dignas de conformar familia, prohibiendo tratos discriminatorios injustificados basados únicamente en el origen del vínculo.</p><p style="margin-top:0.65rem;">Este fundamento respalda tanto la protección integral de la familia previa conformada por Olga y Andrés durante 15 años, como la imposibilidad de establecer jerarquías morales excluyentes entre distintos modelos familiares.</p>'
+      },
+      modalC683: {
+        title: 'Subregla de la Sentencia C-683 de 2015 (M. P. Jorge Iván Palacio Palacio)',
+        body: '<p>La Sala Plena de la Corte Constitucional determinó que <strong>la orientación sexual de los padres o miembros de la pareja no guarda relación alguna con su idoneidad moral, física, mental o social</strong> para criar, cuidar o adoptar menores de edad.</p><p style="margin-top:0.65rem;">Aplicada al litigio entre Andrés y Olga, esta sentencia obliga al Juez de Familia a evaluar exclusivamente las capacidades reales y objetivas de cuidado, afecto y garantía de derechos en favor de Teresa y Carolina, descartando de plano todo reproche sustentado en la convivencia de la madre con una pareja del mismo sexo.</p>'
+      },
+      modalLacruz: {
+        title: 'Patria Potestad vs. Guarda y Custodia (Lacruz Berdejo, 2010)',
+        body: '<p>Siguiendo la dogmática civil expuesta en <em>Elementos de derecho civil. Tomo IV: familia</em>, la <strong>patria potestad</strong> se concibe como una función protectora (<em>officium</em>) en beneficio de los hijos menores, mientras que la <strong>guarda y custodia</strong> refiere al cuidado personal cotidiano tras la ruptura familiar.</p><p style="margin-top:0.65rem;">En el caso concreto, mantener la custodia en Olga no extingue automáticamente la patria potestad de Andrés, pero exige subordinar cualquier régimen de relación paterno-filial (visitas) al interés superior y a la integridad emocional de Teresa y Carolina.</p>'
+      },
+      modalPatrimonio: {
+        title: 'Detalle Técnico de Liquidación (Sociedad Patrimonial vs. Sociedad Conyugal)',
+        body: '<ul><li><strong>Subrogación real y excedente (arts. 1789 y 1790 C.C.):</strong> Olga vendió su inmueble propio previo ($60.000.000) y compró otro de $50.000.000 consignando en escritura el ánimo de subrogar. Conforme al art. 1790 C.C., la subrogación es plenamente válida porque el saldo ($10.000.000) no excede la mitad del precio de la nueva finca ($25.000.000). Si esos $10.000.000 ingresaron al haber común, la sociedad adeuda recompensa a Olga por ese valor; si los conservó separados, siguen siendo propios (art. 3 par. Ley 54/90).</li><li><strong>Ganado recibido en 2014 ($15M → $30M) y Sentencia C-278 de 2014:</strong> Recibido a título gratuito, el capital inicial ($15.000.000 debidamente actualizado por inflación/corrección monetaria) permanece como bien propio de Olga. En cambio, conforme al parágrafo del art. 3 de la Ley 54 de 1990 y la Sentencia C-278 de 2014, el <strong>mayor valor real</strong> (valorización económica/comercial neta o cría/frutos durante la unión) sí ingresa al haber de la sociedad patrimonial (marcando una diferencia clave frente a la valorización pasiva de inmuebles propios en la sociedad conyugal).</li><li><strong>Vivienda social ($200M) y pasivo ($50M):</strong> Adquirida onerosamente durante la unión; deducido el saldo de la deuda social ($50.000.000), arroja un haber neto de <strong>$150.000.000</strong> ($75.000.000 por compañero), más la mitad del mayor valor real neto que se determine sobre el ganado.</li></ul>'
+      },
+      modalOrd1: {
+        title: 'Ordinal Primero – Motivación de la Negativa',
+        body: '<p>Se <strong>niega la solicitud de cambio de custodia</strong> presentada por Andrés porque sus argumentos descansan en prejuicios sobre la orientación sexual de Olga y en conjeturas no probadas sobre supuesta desatención escolar, contrariando los arts. 13, 15, 16, 42 y 44 de la Constitución, las Sentencias C-577 de 2011, T-276 de 2012 y C-683 de 2015, y el precedente vinculante del <em>Caso Atala Riffo y niñas vs. Chile</em>.</p>'
+      },
+      modalOrd2: {
+        title: 'Ordinal Segundo – Custodia y Cuidado Personal en Olga',
+        body: '<p>Se <strong>ratifica la custodia y cuidado personal</strong> de las menores <strong>Teresa (10 años)</strong> y <strong>Carolina (8 años)</strong> en cabeza de su madre Olga, garantizando su continuidad afectiva, educativa y habitacional en un entorno libre de violencias y respetando el acuerdo alcanzado tras la separación de mayo de 2025 (art. 44 C.P. y arts. 8, 9 y 23 de la Ley 1098 de 2006).</p>'
+      },
+      modalOrd3: {
+        title: 'Ordinal Tercero – Decreto Probatorio Oficioso y Régimen de Visitas',
+        body: '<p>Distinguiendo con rigor procesal entre los hechos narrados en el caso y lo que debe acreditarse en el proceso judicial, el despacho mantiene la patria potestad compartida y <strong>decreta pruebas de oficio (arts. 169–170 C.G.P.)</strong>: valoración psicosocial e interdisciplinaria por Defensoría de Familia/ICBF a ambos progenitores y entrevista reservada a Teresa y Carolina conforme al art. 26 de la Ley 1098 de 2006.</p><p style="margin-top:0.65rem;">De acreditarse la persistencia de consumo problemático de alcohol o riesgo de maltrato psicológico por parte de Andrés, el régimen de visitas operará de manera <strong>supervisada y condicionada a proceso terapéutico</strong> (art. 42 inc. 6.º C.P., Ley 294 de 1996 y Ley 1257 de 2008), manteniendo mientras tanto medidas preventivas de protección en favor de las niñas.</p>'
+      },
+      modalOrd4: {
+        title: 'Ordinal Cuarto – Independencia de la Liquidación Patrimonial',
+        body: '<p>La liquidación de la sociedad patrimonial de hecho disuelta (Ley 54 de 1990 y Código Civil) deberá culminarse en la vía notarial o judicial correspondiente, reconociendo como bienes propios el apartamento de Andrés ($80M), el apartamento subrogado de Olga ($50M y el tratamiento del saldo de $10M según el art. 1790 C.C.) y la base indexada del ganado ($15M), e integrando al haber social partible la vivienda neta ($150M) junto con el mayor valor real o frutos producidos en la unión (Sentencia C-278 de 2014), sin perturbar la estabilidad residencial de las niñas.</p>'
+      }
+    };
+
+    function openModal(id) {
+      const m = modals[id];
+      if (!m) return;
+      document.getElementById('modalTitle').innerHTML = m.title;
+      document.getElementById('modalBody').innerHTML = m.body;
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.remove('open');
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === 'modalBackdrop') closeModal();
+    }
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+      if (document.getElementById('modalBackdrop').classList.contains('open')) return;
+      if (e.key === 'ArrowRight') changeSlide(1);
+      if (e.key === 'ArrowLeft') changeSlide(-1);
+    });
+
+    // Initialize button states
+    prevBtn.disabled = true;
+  </script>
+</body>
+</html>
